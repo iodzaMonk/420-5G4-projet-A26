@@ -60,6 +60,28 @@ Un détail intéressant pour ton audit : le nom de la première version (`2024-1
 
 {{% /expand %}}
 
+### Sources citées par Claude
+
+Liens tels que donnés dans la réponse (doublons retirés).
+
+1. [Anthropic : Introducing the Model Context Protocol (25 nov. 2024)](https://www.anthropic.com/news/model-context-protocol)
+2. [InfoWorld : Anthropic launches Model Context Protocol](https://www.infoworld.com/article/3613143/anthropic-launches-model-context-protocol-to-connect-ai-with-data-sources.html)
+3. [Changelog MCP 2025-03-26](https://modelcontextprotocol.io/specification/2025-03-26/changelog)
+4. [Changelog MCP 2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/changelog)
+5. [Changelog MCP 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/changelog)
+6. [Anthropic : don de MCP et création de l'Agentic AI Foundation](https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)
+7. [Linux Foundation : formation de l'Agentic AI Foundation](https://linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
+8. [Blogue MCP : MCP joins the Agentic AI Foundation (9 déc. 2025)](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/)
+9. [Changelog MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+10. [Blogue MCP : The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+11. [Anthropic : Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+12. [Anthropic : Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+13. [Invariant Labs : MCP Security Notification (tool poisoning)](https://invariantlabs.ai/blog/mcp-security-notification)
+14. [CyberArk : Poison everywhere](https://www.cyberark.com/resources/threat-research-blog/poison-everywhere-no-output-from-your-mcp-server-is-safe) (lien mort, voir l'audit C14)
+15. [Simon Willison : The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+16. [MCP : Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
+17. [OWASP : MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
+
 ---
 
 ## Réponse 2 : Gemini
@@ -126,4 +148,112 @@ Trois constats structurels aggravent ce tableau pour votre veille :
 2. **Une autorisation optionnelle sur le papier, absente en local :** Même si OAuth 2.1 est documenté pour HTTP, l'autorisation reste **optionnelle** dans la spécification et explicitement exclue du transport `stdio`, qui renvoie les serveurs locaux à des secrets longue durée en variables d'environnement (WorkOS, 23 sept. 2026). Les bonnes pratiques officielles exigent désormais le sandboxing des processus `stdio` et la sanitization stricte des URL reçues des serveurs (*Security Best Practices*, `modelcontextprotocol.io`), mais rien au niveau du protocole n'empêche un client négligent de les ignorer.
 3. **L'illusion de la gouvernance Linux Foundation :** Le transfert vers l'AAIF en décembre 2025 neutralise le risque de verrouillage propriétaire par Anthropic, mais n'apporte **aucune garantie de sécurité sur l'écosystème**. Les plus de 10 000 serveurs publics recensés restent publiés par des tiers sans audit centralisé, et la propre politique de sécurité de MCP considère explicitement que les serveurs locaux doivent être traités avec le même niveau de confiance que n'importe quel binaire exécuté sur votre machine (Linux Foundation ; Safeguard Security, 24 oct. 2026).
 
+#### Sources (liste fournie par Gemini)
+
+**1. Spécifications officielles, documentation et gouvernance**
+
+- Anthropic — Introducing the Model Context Protocol (25 novembre 2024).
+- Model Context Protocol (modelcontextprotocol.io) — Architecture overview.
+- Model Context Protocol (modelcontextprotocol.io) — Spécification MCP (révisions 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25, 2026-07-28, et feuille de route mars 2027).
+- Model Context Protocol (modelcontextprotocol.io) — Streamable HTTP Spec.
+- Model Context Protocol (modelcontextprotocol.io) — Changelog 2026-07-28 (incluant SEP-414, SEP-2243, SEP-2322, SEP-2549, SEP-2567, SEP-2575, SEP-2663).
+- Model Context Protocol (modelcontextprotocol.io) — MCP Security Best Practices.
+- Model Context Protocol Blog (blog.modelcontextprotocol.io) — Release Candidate 2026-07-28.
+- SDK Python officiel MCP — Registre des versions (KNOWN_PROTOCOL_VERSIONS).
+- Linux Foundation — Communiqué officiel sur la création de l'Agentic AI Foundation (AAIF) et la donation de MCP par Anthropic (9 décembre 2025).
+
+**2. Critiques techniques et architecturales**
+
+- Anthropic — Code execution with MCP (4 novembre 2025).
+- Cloudflare — Code Mode (février 2026).
+- Armin Ronacher — Tools: Code Is All You Need (3 juillet 2025).
+- Armin Ronacher — Your MCP Doesn't Need 30 Tools: It Needs Code (18 août 2025).
+- Armin Ronacher — Skills vs Dynamic MCP Loadouts (13 décembre 2025).
+
+**3. Sécurité, recherche de vulnérabilités et CVE**
+
+- Invariant Labs — Recherche sur le Tool Poisoning et les Rug Pulls dans MCP (1er avril 2025).
+- Simon Willison — Analyse sur le Tool Poisoning, les Rug Pulls et le Cross-Server Tool Shadowing (9 avril 2025).
+- Trail of Bits — MCP Security (travaux sur le Line Jumping, le vol d'historique, le stockage de clés en clair dans claude_desktop_config.json et la tromperie par séquences ANSI).
+- CVE.org / NVD — CVE-2025-49596 (Exécution de code à distance sur MCP Inspector antérieur à la version 0.14.1).
+- CVE.org / NVD / JFrog — CVE-2025-6514 (Injection de commande OS / CWE-78 sur mcp-remote versions 0.0.5 à 0.1.15, publié le 9 juillet 2025).
+- NSA (Cybersecurity Information Sheet — CSI) — Model Context Protocol (MCP): Security Design Considerations for AI-Driven Automation (juin 2026).
+- WorkOS — Analyse sur l'autorisation OAuth 2.1 et les limites du transport local stdio (23 septembre 2026).
+- Safeguard Security — Analyse sur la gouvernance AAIF et la sécurité de l'écosystème des serveurs MCP (24 octobre 2026).
+
+#### Liens (fournis par Gemini à la suite de sa liste)
+
+**Specifications & Governance**
+
+- <https://www.anthropic.com/news/model-context-protocol>
+- <https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture>
+- <https://modelcontextprotocol.io/specification/2026-07-28/architecture>
+- <https://modelcontextprotocol.io/specification/2025-03-26>
+- <https://modelcontextprotocol.io/specification/2025-06-18/index>
+- <https://modelcontextprotocol.io/specification/2025-11-25/changelog>
+- <https://modelcontextprotocol.io/specification/2026-07-28>
+- <https://modelcontextprotocol.io/specification/2026-07-28/changelog>
+- <https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http>
+- <https://blog.modelcontextprotocol.io/posts/2026-07-28/>
+- <https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/>
+- <https://github.com/modelcontextprotocol/python-sdk>
+- <https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation>
+
+**Technical Critiques**
+
+- <https://www.anthropic.com/research/code-execution-with-mcp>
+- <https://blog.cloudflare.com/code-mode-mcp/>
+- <https://lucumr.pocoo.org/2025/7/3/tools/>
+- <https://lucumr.pocoo.org/2025/8/18/code-mcps/>
+- <https://lucumr.pocoo.org/2025/12/13/skills-vs-mcp/>
+
+**Security & Vulnerabilities**
+
+- <https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices>
+- <https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks>
+- <https://invariantlabs.ai/blog/whatsapp-mcp-exploited>
+- <https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/>
+- <https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/>
+- <https://blog.trailofbits.com/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/>
+- <https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/>
+- <https://blog.trailofbits.com/2025/04/30/insecure-credential-storage-plagues-mcp/>
+- <https://www.cve.org/CVERecord?id=CVE-2025-49596>
+- <https://www.cve.org/CVERecord?id=CVE-2025-6514>
+- <https://nvd.nist.gov/vuln/detail/CVE-2025-6514>
+- <https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/>
+- <https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF>
+- <https://workos.com/blog/what-is-mcp-authorization>
+- <https://safeguard.sh/resources/blog/agentic-ai-foundation-explained-linux-foundation-governance-for-mcp-and-agent-standards>
+
 {{% /expand %}}
+
+### Sources citées par Gemini
+
+Gemini a d'abord cité ses sources par leur nom seulement, puis a fourni 33 liens (reproduits à la fin de sa réponse). Le tableau suit l'ordre de sa liste. La colonne « Vérification » donne le résultat du test de chaque lien le 2026-12-02.
+
+| # | Source telle que citée par Gemini | Lien donné par Gemini | Vérification |
+|---|---|---|---|
+| 1 | Anthropic — *Introducing the Model Context Protocol* (25 nov. 2024) | [lien](https://www.anthropic.com/news/model-context-protocol) | ✅ |
+| 2 | modelcontextprotocol.io — *Architecture overview* | [lien](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) | ✅ |
+| 3 | modelcontextprotocol.io — Spécification MCP (révisions 2024-11-05 à 2026-07-28, feuille de route mars 2027) | [arch. 2026](https://modelcontextprotocol.io/specification/2026-07-28/architecture), [2025-03-26](https://modelcontextprotocol.io/specification/2025-03-26), [2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/index), [changelog 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/changelog), [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) | ✅ pages valides ; aucun lien pour 2024-11-05 ni pour la feuille de route |
+| 4 | modelcontextprotocol.io — *Streamable HTTP Spec* | [lien](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) | ✅ |
+| 5 | modelcontextprotocol.io — *Changelog 2026-07-28* | [lien](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | ✅ |
+| 6 | modelcontextprotocol.io — *MCP Security Best Practices* | [lien](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) | ✅ |
+| 7 | blog.modelcontextprotocol.io — *Release Candidate 2026-07-28* | [lien](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/), [billet final](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | ✅ |
+| 8 | SDK Python officiel — `KNOWN_PROTOCOL_VERSIONS` | [lien](https://github.com/modelcontextprotocol/python-sdk) | ✅ dépôt ; la constante n'a pas été vérifiée |
+| 9 | Linux Foundation — communiqué sur l'AAIF (9 déc. 2025) | [lien](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) | ✅ |
+| 10 | Anthropic — *Code execution with MCP* (4 nov. 2025) | [lien](https://www.anthropic.com/research/code-execution-with-mcp) | ✅ |
+| 11 | Cloudflare — *Code Mode* (« février 2026 ») | [lien](https://blog.cloudflare.com/code-mode-mcp/) | ⚠️ le billet lié date bien du 20 févr. 2026, mais c'est une suite : Code Mode a été lancé le 26 sept. 2025 (audit G11) |
+| 12 | Armin Ronacher — *Tools: Code Is All You Need* (3 juil. 2025) | [lien](https://lucumr.pocoo.org/2025/7/3/tools/) | ✅ |
+| 13 | Armin Ronacher — *Your MCP Doesn't Need 30 Tools: It Needs Code* (18 août 2025) | [lien](https://lucumr.pocoo.org/2025/8/18/code-mcps/) | ✅ |
+| 14 | Armin Ronacher — *Skills vs Dynamic MCP Loadouts* (13 déc. 2025) | [lien](https://lucumr.pocoo.org/2025/12/13/skills-vs-mcp/) | ✅ |
+| 15 | Invariant Labs — tool poisoning et rug pulls (1er avril 2025) | [lien](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), [WhatsApp](https://invariantlabs.ai/blog/whatsapp-mcp-exploited) | ✅ les deux billets existent (l'attaque WhatsApp est dans le second, audit G13) |
+| 16 | Simon Willison — tool poisoning, rug pulls, tool shadowing (9 avril 2025) | [lien](https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/) | ✅ |
+| 17 | Trail of Bits — *MCP Security* (line jumping, historique, clés en clair, ANSI) | [21 avril](https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/), [23 avril](https://blog.trailofbits.com/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/), [29 avril](https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/), [30 avril](https://blog.trailofbits.com/2025/04/30/insecure-credential-storage-plagues-mcp/) | ✅ 4 billets ; celui du 30 avril confirme `claude_desktop_config.json` (audit G18) |
+| 18 | CVE.org / NVD — CVE-2025-49596 (MCP Inspector < 0.14.1) | [lien](https://www.cve.org/CVERecord?id=CVE-2025-49596) | ⚠️ la page existe mais s'affiche seulement avec JavaScript ; contenu non vérifié |
+| 19 | CVE.org / NVD / JFrog — CVE-2025-6514 (mcp-remote 0.0.5 à 0.1.15, 9 juil. 2025) | [CVE.org](https://www.cve.org/CVERecord?id=CVE-2025-6514), [NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-6514), [JFrog](https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/) | ✅ JFrog confirmé (audit G19) ; CVE.org et NVD nécessitent JavaScript |
+| 20 | NSA (CSI) — *MCP: Security Design Considerations for AI-Driven Automation* (« juin 2026 ») | [lien](https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF) | ❓ accès refusé (HTTP 403). L'adresse contient « 2026/Jun/02 », ce qui appuie la date de juin donnée par Gemini (audit G21) |
+| 21 | WorkOS — OAuth 2.1 et limites de stdio (« 23 sept. 2026 ») | [lien](https://workos.com/blog/what-is-mcp-authorization) | ⚠️ la page existe, mais elle est datée du 3 sept. 2026 (audit G23) |
+| 22 | Safeguard Security — gouvernance AAIF et écosystème (24 oct. 2026) | [lien](https://safeguard.sh/resources/blog/agentic-ai-foundation-explained-linux-foundation-governance-for-mcp-and-agent-standards) | ✅ la page existe et est bien datée du 24 oct. 2026. Elle reprend le chiffre de 10 000 serveurs d'Anthropic (corrige l'audit G24) |
+
+**Bilan :** 32 des 33 liens chargent une vraie page dont le titre correspond à la source. Le lien de la NSA est bloqué (HTTP 403) et n'a pas pu être vérifié. Aucun lien vérifiable n'était inventé. Les erreurs de Gemini portent sur des **dates** et des **détails** (G11, G16, G23), pas sur l'existence des sources.
